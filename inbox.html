@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Inbox - Teacher Messages</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef6ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      border: 3px solid #3399ff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0073e6;
+      margin-bottom: 30px;
+    }
+
+    .message-list {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .message-item {
+      border-bottom: 1px solid #b3d9ff;
+      padding: 15px;
+    }
+
+    .message-item:last-child {
+      border-bottom: none;
+    }
+
+    .sender {
+      font-weight: bold;
+      color: #005bb5;
+    }
+
+    .subject {
+      font-style: italic;
+      color: #333;
+    }
+
+    .body {
+      margin-top: 10px;
+      color: #444;
+    }
+
+    .date {
+      font-size: 0.9em;
+      color: #999;
+      margin-top: 5px;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 25px;
+      color: #0073e6;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📥 Inbox - Received Messages</h2>
+
+    <ul class="message-list">
+      <li class="message-item">
+        <div class="sender">Principal John</div>
+        <div class="subject">Staff Meeting Reminder</div>
+        <div class="body">Please be reminded of the staff meeting scheduled for Friday at 10am in the conference hall.</div>
+        <div class="date">2025-08-03 08:40AM</div>
+      </li>
+
+      <li class="message-item">
+        <div class="sender">VP Esther</div>
+        <div class="subject">Discipline Follow-up</div>
+        <div class="body">Kindly submit your report on class discipline by end of today.</div>
+        <div class="date">2025-08-02 03:15PM</div>
+      </li>
+
+      <li class="message-item">
+        <div class="sender">Mr. Adebayo (Math)</div>
+        <div class="subject">Question Paper Review</div>
+        <div class="body">Hello! Can we go over the SS2 exam questions after school hours tomorrow?</div>
+        <div class="date">2025-08-01 12:25PM</div>
+      </li>
+    </ul>
+
+    <a href="teacher-dashboard.html" class="back-link">← Back to Teacher Dashboard</a>
+  </div>
+</body>
+</html>

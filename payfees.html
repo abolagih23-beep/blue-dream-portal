@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Pay School Fees - BlueSchool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #eef6ff;
+      color: #003366;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 1.8em;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px;
+      background-color: white;
+      border: 3px solid #007bff;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: bold;
+    }
+
+    select, input[type="text"], input[type="email"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #007bff;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 1em;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1em;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 50px;
+      color: #777;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <header>Pay School Fees - BlueSchool</header>
+
+  <div class="container">
+    <h2>Select Fee Type and Pay</h2>
+
+    <form id="paymentForm">
+      <label for="fullName">Student Full Name</label>
+      <input type="text" id="fullName" required>
+
+      <label for="email">Parent Email Address</label>
+      <input type="email" id="email" required>
+
+      <label for="feeType">Choose a Fee Type</label>
+      <select id="feeType" required onchange="setAmount()">
+        <option value="" disabled selected>Select Fee</option>
+        <option value="excursion">Excursion Fee - ₦5,000</option>
+        <option value="school">School Fee - ₦35,000</option>
+        <option value="lesson">Lesson Fee - ₦3,000</option>
+        <option value="sports">Inter-house Sport Fee - ₦2,000</option>
+        <option value="graduation">Graduation Fee - ₦10,000</option>
+        <option value="other">Other (Specify Below)</option>
+      </select>
+
+      <label for="otherFee" id="otherLabel" style="display:none;">Other Fee Description</label>
+      <input type="text" id="otherFee" placeholder="e.g. Lab Maintenance, Uniform..." style="display:none;">
+
+      <label for="amount">Amount (₦)</label>
+      <input type="number" id="amount" readonly required>
+
+      <button type="submit">Pay with Paystack</button>
+    </form>
+  </div>
+
+  <footer>&copy; 2025 BlueSchool | Powered by Paystack</footer>
+
+  <!-- Paystack SDK -->
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+
+  <script>
+    const feeAmounts = {
+      excursion: 5000,
+      school: 35000,
+      lesson: 3000,
+      sports: 2000,
+      graduation: 10000
+    };
+
+    function setAmount() {
+      const feeType = document.getElementById('feeType').value;
+      const amountInput = document.getElementById('amount');
+      const otherLabel = document.getElementById('otherLabel');
+      const otherInput = document.getElementById('otherFee');
+
+      if (feeType === 'other') {
+        amountInput.removeAttribute('readonly');
+        amountInput.value = "";
+        otherInput.style.display = "block";
+        otherLabel.style.display = "block";
+      } else {
+        amountInput.setAttribute('readonly', true);
+        amountInput.value = feeAmounts[feeType];
+        otherInput.style.display = "none";
+        otherLabel.style.display = "none";
+      }
+    }
+
+    const paymentForm = document.getElementById('paymentForm');
+    paymentForm.addEventListener("submit", payWithPaystack, false);
+
+    function payWithPaystack(e) {
+      e.preventDefault();
+
+      let handler = PaystackPop.setup({
+        key: 'YOUR_PUBLIC_KEY', // Replace with your Paystack public key
+        email: document.getElementById("email").value,
+        amount: document.getElementById("amount").value * 100, // Amount in kobo
+        currency: 'NGN',
+        ref: 'BSCHOOL-' + Math.floor((Math.random() * 1000000000) + 1),
+        metadata: {
+          custom_fields: [
+            {
+              display_name: "Student Name",
+              variable_name: "student_name",
+              value: document.getElementById("fullName").value
+            },
+            {
+              display_name: "Fee Type",
+              variable_name: "fee_type",
+              value: document.getElementById("feeType").value === "other" ? document.getElementById("otherFee").value : document.getElementById("feeType").value
+            }
+          ]
+        },
+        callback: function(response) {
+          alert('Payment complete! Reference: ' + response.reference);
+          // Optional: Redirect or save to database
+        },
+        onClose: function() {
+          alert('Transaction was not completed, window closed.');
+        }
+      });
+
+      handler.openIframe();
+    }
+  </script>
+
+</body>
+</html>

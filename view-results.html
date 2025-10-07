@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Science Students Results</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f2ff;
+      color: #003366;
+      padding: 30px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #0056b3;
+    }
+
+    .grade-buttons {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .grade-buttons button {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .grade-buttons button:hover {
+      background-color: #0056b3;
+    }
+
+    .result-table {
+      display: none;
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+      background: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 50, 0.1);
+    }
+
+    .result-table th, .result-table td {
+      border: 1px solid #ccc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .result-table th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .active-table {
+      display: table;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 30px;
+      text-decoration: none;
+      background-color: #007bff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+    }
+
+    .back-link:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Science Students Result Profile</h1>
+
+  <div class="grade-buttons">
+    <button onclick="showGrade('grade10')">Grade 10</button>
+    <button onclick="showGrade('grade11')">Grade 11</button>
+    <button onclick="showGrade('grade12')">Grade 12</button>
+  </div>
+
+  <!-- GRADE 10 -->
+  <table id="grade10" class="result-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>CA (30%)</th>
+        <th>Exam (70%)</th>
+        <th>Total</th>
+        <th>Grade</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Mathematics</td><td>25</td><td>62</td><td>87</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>English Language</td><td>23</td><td>60</td><td>83</td><td>A</td><td>Very Good</td></tr>
+      <tr><td>Biology</td><td>24</td><td>59</td><td>83</td><td>A</td><td>Very Good</td></tr>
+      <tr><td>Physics</td><td>21</td><td>55</td><td>76</td><td>B</td><td>Good</td></tr>
+      <tr><td>Chemistry</td><td>20</td><td>57</td><td>77</td><td>B</td><td>Good</td></tr>
+      <tr><td>Further Mathematics</td><td>18</td><td>50</td><td>68</td><td>C</td><td>Fair</td></tr>
+      <tr><td>Computer Science</td><td>28</td><td>60</td><td>88</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Technical Drawing</td><td>22</td><td>53</td><td>75</td><td>B</td><td>Good</td></tr>
+      <tr><td>Geography</td><td>25</td><td>54</td><td>79</td><td>B</td><td>Very Good</td></tr>
+      <tr><td>Agricultural Science</td><td>26</td><td>55</td><td>81</td><td>A</td><td>Very Good</td></tr>
+    </tbody>
+  </table>
+
+  <!-- GRADE 11 -->
+  <table id="grade11" class="result-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>CA (30%)</th>
+        <th>Exam (70%)</th>
+        <th>Total</th>
+        <th>Grade</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Mathematics</td><td>27</td><td>65</td><td>92</td><td>A+</td><td>Excellent</td></tr>
+      <tr><td>English Language</td><td>22</td><td>58</td><td>80</td><td>B</td><td>Very Good</td></tr>
+      <tr><td>Biology</td><td>24</td><td>55</td><td>79</td><td>B</td><td>Good</td></tr>
+      <tr><td>Physics</td><td>23</td><td>59</td><td>82</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Chemistry</td><td>26</td><td>63</td><td>89</td><td>A</td><td>Very Good</td></tr>
+      <tr><td>Further Mathematics</td><td>20</td><td>60</td><td>80</td><td>B</td><td>Good</td></tr>
+      <tr><td>Computer Science</td><td>25</td><td>62</td><td>87</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Technical Drawing</td><td>21</td><td>50</td><td>71</td><td>B</td><td>Good</td></tr>
+      <tr><td>Geography</td><td>19</td><td>49</td><td>68</td><td>C</td><td>Fair</td></tr>
+      <tr><td>Agricultural Science</td><td>22</td><td>58</td><td>80</td><td>B</td><td>Very Good</td></tr>
+    </tbody>
+  </table>
+
+  <!-- GRADE 12 -->
+  <table id="grade12" class="result-table">
+    <thead>
+      <tr>
+        <th>Subject</th>
+        <th>CA (30%)</th>
+        <th>Exam (70%)</th>
+        <th>Total</th>
+        <th>Grade</th>
+        <th>Remarks</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Mathematics</td><td>28</td><td>65</td><td>93</td><td>A+</td><td>Outstanding</td></tr>
+      <tr><td>English Language</td><td>24</td><td>60</td><td>84</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Biology</td><td>26</td><td>59</td><td>85</td><td>A</td><td>Very Good</td></tr>
+      <tr><td>Physics</td><td>25</td><td>62</td><td>87</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Chemistry</td><td>25</td><td>64</td><td>89</td><td>A</td><td>Excellent</td></tr>
+      <tr><td>Further Mathematics</td><td>24</td><td>60</td><td>84</td><td>A</td><td>Very Good</td></tr>
+      <tr><td>Computer Science</td><td>26</td><td>65</td><td>91</td><td>A+</td><td>Outstanding</td></tr>
+      <tr><td>Technical Drawing</td><td>23</td><td>57</td><td>80</td><td>B</td><td>Very Good</td></tr>
+      <tr><td>Geography</td><td>22</td><td>56</td><td>78</td><td>B</td><td>Good</td></tr>
+      <tr><td>Agricultural Science</td><td>21</td><td>58</td><td>79</td><td>B</td><td>Good</td></tr>
+    </tbody>
+  </table>
+
+  <div style="text-align:center;">
+    <a href="student-dashboard.html" class="back-link">⬅ Back to Student Dashboard</a>
+  </div>
+
+  <script>
+    function showGrade(gradeId) {
+      const tables = document.querySelectorAll(".result-table");
+      tables.forEach(table => table.classList.remove("active-table"));
+      document.getElementById(gradeId).classList.add("active-table");
+    }
+  </script>
+
+</body>
+</html>

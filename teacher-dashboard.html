@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta http-equiv="content-type" content="text/html; charset=UTF-8">
+  <meta charset="UTF-8">
+  <title>Teacher Dashboard</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #eaf3fb;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #004080;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px;
+    }
+
+    h2 {
+      color: #003366;
+      margin-bottom: 20px;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .nav-link {
+      display: block;
+      text-align: center;
+      background-color: #007bff;
+      color: white;
+      padding: 15px 20px;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .nav-link:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+
+    .back-button {
+      margin-top: 40px;
+      background-color: #6c757d;
+      text-align: center;
+    }
+
+    .back-button:hover {
+      background-color: #495057;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Teacher Dashboard</h1>
+  </header>
+
+  <div class="dashboard">
+    <h2>Quick Access</h2>
+    <div class="nav-grid">
+      <a href="upload-results.html" class="nav-link">Upload Results</a>
+      <a href="upload-assignments.html" class="nav-link">Upload Assignments</a>
+      <a href="mark-attendance.html" class="nav-link">Mark Attendance</a>
+      <a href="send-messages.html" class="nav-link">Messages</a>
+      <a href="inbox.html" class="nav-link">Inbox</a>
+    </div>
+
+    <a href="home.html" class="nav-link back-button">⬅ Back to Home</a>
+  </div>
+
+
+</body></html>

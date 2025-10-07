@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Assignment - Teacher Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #004080;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 24px;
+    }
+
+    .upload-form {
+      background-color: #ffffff;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      border: 1px solid #007bff;
+    }
+
+    .upload-form h2 {
+      color: #003366;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+      color: #004080;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #007bff;
+      font-size: 16px;
+      resize: vertical;
+    }
+
+    input[type="file"] {
+      margin-top: 8px;
+    }
+
+    .submit-btn {
+      background-color: #007bff;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .submit-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 30px;
+      text-decoration: none;
+      color: #003366;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <header>📄 Upload Assignment</header>
+
+  <form class="upload-form" id="assignmentForm">
+    <h2>Assignment Upload Form</h2>
+
+    <div class="form-group">
+      <label for="grade">Select Grade / Class:</label>
+      <select id="grade" required>
+        <option value="">-- Choose Grade --</option>
+        <option value="JSS1">JSS1</option>
+        <option value="JSS2">JSS2</option>
+        <option value="JSS3">JSS3</option>
+        <option value="SS1">SS1</option>
+        <option value="SS2">SS2</option>
+        <option value="SS3">SS3</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="subject">Subject:</label>
+      <input type="text" id="subject" placeholder="e.g. Mathematics" required />
+    </div>
+
+    <div class="form-group">
+      <label for="title">Assignment Title:</label>
+      <input type="text" id="title" placeholder="e.g. Algebra Practice" required />
+    </div>
+
+    <div class="form-group">
+      <label for="dueDate">Due Date:</label>
+      <input type="date" id="dueDate" required />
+    </div>
+
+    <div class="form-group">
+      <label for="instructions">Instructions (Optional):</label>
+      <textarea id="instructions" rows="4" placeholder="Include any guidelines for students..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="fileUpload">Upload Assignment File:</label>
+      <input type="file" id="fileUpload" accept=".pdf,.doc,.docx,.jpg,.png" required />
+    </div>
+
+    <button type="submit" class="submit-btn">📤 Upload Assignment</button>
+  </form>
+
+  <a href="teacher-dashboard.html" class="back-link">⬅ Back to Teacher Dashboard</a>
+
+  <script>
+    document.getElementById('assignmentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      alert('✅ Assignment uploaded successfully (simulated)');
+      // You can add actual backend integration here.
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+/* General Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f8ff;
+  color: #333;
+  line-height: 1.6;
+  padding: 20px;
+}
+
+/* Header */
+.dashboard-header {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #0056b3;
+  text-align: center;
+  padding: 15px;
+  border-bottom: 3px solid #007bff;
+  margin-bottom: 30px;
+  background-color: #e6f0ff;
+  border-radius: 10px;
+}
+
+/* Content Wrapper */
+.dashboard-content {
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+  border: 2px solid #007bff;
+}
+
+/* Upload Form */
+.upload-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.upload-form select,
+.upload-form input[type="file"] {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #007bff;
+  font-size: 1rem;
+}
+
+/* Buttons */
+.primary-button,
+.back-button {
+  display: inline-block;
+  padding: 12px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  text-decoration: none;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  width: fit-content;
+}
+
+.primary-button:hover,
+.back-button:hover {
+  background-color: #0056b3;
+}
+
+/* Feature List */
+.feature-list {
+  list-style-type: disc;
+  margin-top: 15px;
+  padding-left: 30px;
+}
+
+.feature-list li {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* Guidelines Section */
+.guidelines {
+  margin-top: 30px;
+}
+
+/* Backgrounds for Roles */
+.student-bg {
+  background-color: #e3f2fd;
+}
+
+.teacher-bg {
+  background-color: #f0f0ff;
+}
+
+.parent-bg {
+  background-color: #f0f8ff;
+}
+
+.admin-bg {
+  background-color: #eaf4ff;
+}
+
+/* Role Cards (optional UI improvement) */
+.role-selection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.role-card {
+  border: 2px solid #007bff;
+  border-radius: 12px;
+  padding: 20px;
+  width: 180px;
+  text-align: center;
+  background-color: #ffffff;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.role-card:hover {
+  transform: scale(1.05);
+  background-color: #e6f2ff;
+}
+
+/* Intro Text */
+.intro-text {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .dashboard-content {
+    padding: 20px;
+  }
+
+  .upload-form {
+    gap: 10px;
+  }
+
+  .primary-button,
+  .back-button {
+    width: 100%;
+    text-align: center;
+  }
+}

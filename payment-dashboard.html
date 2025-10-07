@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Payment Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8ff;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      font-size: 24px;
+      text-align: center;
+      border-radius: 5px;
+    }
+
+    .dashboard-content {
+      margin-top: 30px;
+    }
+
+    .payment-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .search-box input {
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #007bff;
+      width: 250px;
+    }
+
+    .button-group button {
+      margin-left: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .add-button { background-color: #28a745; }
+    .export-button { background-color: #17a2b8; }
+    .refresh-button { background-color: #6c757d; }
+    .add-button:hover { background-color: #218838; }
+    .export-button:hover { background-color: #138496; }
+    .refresh-button:hover { background-color: #5a6268; }
+
+    .payment-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .payment-table th, .payment-table td {
+      border: 1px solid #ccc;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .payment-table th {
+      background-color: #007bff;
+      color: white;
+    }
+
+    .action-btn {
+      padding: 6px 10px;
+      margin: 2px;
+      font-size: 0.9rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .edit-btn { background-color: #ffc107; color: #212529; }
+    .delete-btn { background-color: #dc3545; color: white; }
+    .clear-btn { background-color: #17a2b8; color: white; }
+
+    .edit-btn:hover { background-color: #e0a800; }
+    .delete-btn:hover { background-color: #c82333; }
+    .clear-btn:hover { background-color: #117a8b; }
+
+    .back-button {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 10px 20px;
+      background-color: #6c63ff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .back-button:hover {
+      background-color: #4b49b5;
+    }
+
+    /* Modal for Add New User */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 10px;
+      width: 400px;
+      position: relative;
+    }
+
+    .close {
+      position: absolute;
+      top: 10px; right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal input, .modal select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+
+    .modal button {
+      padding: 10px 20px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .modal button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>Admin Payment Dashboard</header>
+
+  <div class="dashboard-content">
+    <div class="payment-controls">
+      <div class="search-box">
+        <input type="text" placeholder="Search student by name or ID..." />
+      </div>
+      <div class="button-group">
+        <button class="add-button" onclick="openModal()">+ Add New User</button>
+        <button class="export-button">Export</button>
+        <button class="refresh-button" onclick="location.reload()">Refresh</button>
+      </div>
+    </div>
+
+    <table class="payment-table">
+      <thead>
+        <tr>
+          <th>Student ID</th>
+          <th>Name</th>
+          <th>Class</th>
+          <th>Term</th>
+          <th>Amount Paid</th>
+          <th>Payment Date</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td contenteditable="true">STU001</td>
+          <td contenteditable="true">Adamu Yusuf</td>
+          <td contenteditable="true">JSS3</td>
+          <td contenteditable="true">1st Term</td>
+          <td contenteditable="true">₦20,000</td>
+          <td contenteditable="true">2025-01-14</td>
+          <td style="color: green;">Paid</td>
+          <td>
+            <button class="action-btn edit-btn">Save</button>
+            <button class="action-btn delete-btn">Delete</button>
+            <button class="action-btn clear-btn">Clear Debt</button>
+          </td>
+        </tr>
+        <tr>
+          <td contenteditable="true">STU002</td>
+          <td contenteditable="true">Binta Lawal</td>
+          <td contenteditable="true">SS2</td>
+          <td contenteditable="true">2nd Term</td>
+          <td contenteditable="true">₦18,000</td>
+          <td contenteditable="true">2025-02-20</td>
+          <td style="color: red;">Pending</td>
+          <td>
+            <button class="action-btn edit-btn">Save</button>
+            <button class="action-btn delete-btn">Delete</button>
+            <button class="action-btn clear-btn">Clear Debt</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a href="admin-dashboard.html" class="back-button">⬅ Back to Admin Dashboard</a>
+  </div>
+
+  <!-- Modal: Add New User -->
+  <div class="modal" id="userModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h3>Add New User</h3>
+      <input type="text" placeholder="Student ID" />
+      <input type="text" placeholder="Full Name" />
+      <input type="text" placeholder="Class (e.g., JSS2)" />
+      <input type="text" placeholder="Term (e.g., 1st Term)" />
+      <input type="number" placeholder="Amount Paid" />
+      <input type="date" />
+      <select>
+        <option value="Paid">Paid</option>
+        <option value="Pending">Pending</option>
+      </select>
+      <button onclick="alert('User Added (Simulation)')">Add</button>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('userModal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('userModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById('userModal');
+      if (event.target === modal) {
+        modal.style.display = 'none';
+      }
+    };
+  </script>
+</body>
+</html>

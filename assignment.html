@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Student Assignments</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background-color: #f0f8ff;
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #007bff;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+      border-bottom: 4px solid #0056b3;
+    }
+
+    .assignments-container {
+      padding: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+    }
+
+    .assignment-card {
+      background-color: white;
+      border: 2px solid #007bff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0, 123, 255, 0.2);
+      position: relative;
+    }
+
+    .assignment-card h3 {
+      color: #007bff;
+      margin-bottom: 10px;
+    }
+
+    .assignment-meta {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    .status {
+      font-weight: bold;
+      color: green;
+    }
+
+    .upload-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .upload-btn:hover {
+      background-color: #0056b3;
+    }
+
+    .view-btn {
+      display: inline-block;
+      margin-left: 10px;
+      background-color: #17a2b8;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    .view-btn:hover {
+      background-color: #117a8b;
+    }
+
+    .back-link {
+      display: block;
+      text-align: center;
+      margin: 30px auto 10px;
+      padding: 10px 20px;
+      background-color: #6c757d;
+      color: white;
+      text-decoration: none;
+      width: 200px;
+      border-radius: 8px;
+    }
+
+    .back-link:hover {
+      background-color: #5a6268;
+    }
+  </style>
+</head>
+<body>
+
+  <header>📘 Student Assignment Center</header>
+
+  <section class="assignments-container">
+
+    <!-- Assignment Card 1 -->
+    <div class="assignment-card">
+      <h3>English Composition</h3>
+      <div class="assignment-meta">
+        Subject: English Language<br />
+        Teacher: Mrs. Johnson<br />
+        Due: 2025-08-10<br />
+        Status: <span class="status">Pending</span>
+      </div>
+      <input type="file" accept=".doc,.pdf,.jpg,.png" />
+      <a href="#" class="upload-btn">Upload Answer</a>
+      <a href="#" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Assignment Card 2 -->
+    <div class="assignment-card">
+      <h3>Math: Algebra Problems</h3>
+      <div class="assignment-meta">
+        Subject: Mathematics<br />
+        Teacher: Mr. Adewale<br />
+        Due: 2025-08-12<br />
+        Status: <span class="status">Submitted</span>
+      </div>
+      <a href="#" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Assignment Card 3 -->
+    <div class="assignment-card">
+      <h3>Biology Diagram Labelling</h3>
+      <div class="assignment-meta">
+        Subject: Biology<br />
+        Teacher: Miss Sarah<br />
+        Due: 2025-08-08<br />
+        Status: <span class="status" style="color:red;">Overdue</span>
+      </div>
+      <input type="file" accept=".doc,.pdf,.jpg,.png" />
+      <a href="#" class="upload-btn">Upload Answer</a>
+      <a href="#" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Assignment Card 4 -->
+    <div class="assignment-card">
+      <h3>Social Studies Essay</h3>
+      <div class="assignment-meta">
+        Subject: Social Studies<br />
+        Teacher: Mr. Okon<br />
+        Due: 2025-08-15<br />
+        Status: <span class="status">Pending</span>
+      </div>
+      <input type="file" accept=".doc,.pdf,.jpg,.png" />
+      <a href="#" class="upload-btn">Upload Answer</a>
+      <a href="#" class="view-btn">View Details</a>
+    </div>
+
+    <!-- Assignment Card 5 -->
+    <div class="assignment-card">
+      <h3>Computer Practical Questions</h3>
+      <div class="assignment-meta">
+        Subject: Computer Studies<br />
+        Teacher: Mrs. Bello<br />
+        Due: 2025-08-11<br />
+        Status: <span class="status">Pending</span>
+      </div>
+      <input type="file" accept=".doc,.pdf,.jpg,.png" />
+      <a href="#" class="upload-btn">Upload Answer</a>
+      <a href="#" class="view-btn">View Details</a>
+    </div>
+
+  </section>
+
+  <a href="student-dashboard.html" class="back-link">🔙 Back to Dashboard</a>
+
+</body>
+</html>

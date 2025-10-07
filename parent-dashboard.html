@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Parent Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #eaf6ff, #ffffff);
+      color: #003366;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0066cc;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .dashboard {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .dashboard h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+
+    .feature-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .feature-link {
+      display: block;
+      width: 100%;
+      padding: 15px 25px;
+      background-color: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      box-shadow: 0 4px 10px rgba(0, 123, 255, 0.2);
+    }
+
+    .feature-link:hover {
+      background-color: #004b99;
+      transform: translateY(-3px);
+    }
+
+    .nav-link {
+      margin-top: 40px;
+      display: inline-block;
+      text-decoration: none;
+      color: #0066cc;
+      font-weight: bold;
+    }
+
+    .nav-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>👪 Parent Dashboard</h1>
+  </header>
+
+  <div class="dashboard">
+    <h2>📋 Features</h2>
+
+    <div class="feature-box">
+      <a href="payfees.html" class="feature-link">💳 Pay Fees</a>
+      <a href="notification.html" class="feature-link">🔔 Notifications</a>
+      <a href="viewprogress.html" class="feature-link">📈 View Student Progress</a>
+    </div>
+
+    <a href="home.html" class="nav-link">⬅ Back to Home</a>
+  </div>
+
+</body>
+</html>

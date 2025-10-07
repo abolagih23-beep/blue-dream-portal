@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Science Results - Teacher</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #eef7ff;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      background: white;
+      border: 4px solid #0073e6;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #0073e6;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 25px;
+    }
+
+    th, td {
+      border: 1px solid #cce0ff;
+      padding: 12px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #e6f0ff;
+      color: #003d99;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #b3d9ff;
+      border-radius: 5px;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .submit-btn {
+      display: block;
+      width: 200px;
+      margin: 0 auto;
+      padding: 12px;
+      font-size: 16px;
+      background-color: #0073e6;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .submit-btn:hover {
+      background-color: #005bb5;
+    }
+
+    .student-name {
+      font-weight: bold;
+      color: #004080;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📘 Upload Science Results for Students</h2>
+
+    <form action="#" method="post">
+      <table>
+        <thead>
+          <tr>
+            <th>Subject</th>
+            <th>Test Score (30%)</th>
+            <th>Exam Score (70%)</th>
+            <th>CA</th>
+            <th>Teacher’s Report</th>
+            <th>Skill Rating (1-10)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- 10 Science Subjects -->
+          <tr>
+            <td>Mathematics</td>
+            <td><input type="number" name="math_test" /></td>
+            <td><input type="number" name="math_exam" /></td>
+            <td><input type="number" name="math_ca" /></td>
+            <td><textarea name="math_report" rows="2"></textarea></td>
+            <td><input type="number" name="math_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Physics</td>
+            <td><input type="number" name="physics_test" /></td>
+            <td><input type="number" name="physics_exam" /></td>
+            <td><input type="number" name="physics_ca" /></td>
+            <td><textarea name="physics_report" rows="2"></textarea></td>
+            <td><input type="number" name="physics_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Chemistry</td>
+            <td><input type="number" name="chemistry_test" /></td>
+            <td><input type="number" name="chemistry_exam" /></td>
+            <td><input type="number" name="chemistry_ca" /></td>
+            <td><textarea name="chemistry_report" rows="2"></textarea></td>
+            <td><input type="number" name="chemistry_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Biology</td>
+            <td><input type="number" name="biology_test" /></td>
+            <td><input type="number" name="biology_exam" /></td>
+            <td><input type="number" name="biology_ca" /></td>
+            <td><textarea name="biology_report" rows="2"></textarea></td>
+            <td><input type="number" name="biology_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Agricultural Science</td>
+            <td><input type="number" name="agric_test" /></td>
+            <td><input type="number" name="agric_exam" /></td>
+            <td><input type="number" name="agric_ca" /></td>
+            <td><textarea name="agric_report" rows="2"></textarea></td>
+            <td><input type="number" name="agric_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Basic Technology</td>
+            <td><input type="number" name="tech_test" /></td>
+            <td><input type="number" name="tech_exam" /></td>
+            <td><input type="number" name="tech_ca" /></td>
+            <td><textarea name="tech_report" rows="2"></textarea></td>
+            <td><input type="number" name="tech_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Computer Science</td>
+            <td><input type="number" name="computer_test" /></td>
+            <td><input type="number" name="computer_exam" /></td>
+            <td><input type="number" name="computer_ca" /></td>
+            <td><textarea name="computer_report" rows="2"></textarea></td>
+            <td><input type="number" name="computer_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Health Education</td>
+            <td><input type="number" name="health_test" /></td>
+            <td><input type="number" name="health_exam" /></td>
+            <td><input type="number" name="health_ca" /></td>
+            <td><textarea name="health_report" rows="2"></textarea></td>
+            <td><input type="number" name="health_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Physical Education</td>
+            <td><input type="number" name="pe_test" /></td>
+            <td><input type="number" name="pe_exam" /></td>
+            <td><input type="number" name="pe_ca" /></td>
+            <td><textarea name="pe_report" rows="2"></textarea></td>
+            <td><input type="number" name="pe_skill" min="1" max="10" /></td>
+          </tr>
+          <tr>
+            <td>Science Practical</td>
+            <td><input type="number" name="practical_test" /></td>
+            <td><input type="number" name="practical_exam" /></td>
+            <td><input type="number" name="practical_ca" /></td>
+            <td><textarea name="practical_report" rows="2"></textarea></td>
+            <td><input type="number" name="practical_skill" min="1" max="10" /></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <button type="submit" class="submit-btn">Submit Results</button>
+    </form>
+  </div>
+</body>
+</html>
